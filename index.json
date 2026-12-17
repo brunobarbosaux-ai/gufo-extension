@@ -254,6 +254,16 @@
       "releases": [
         {
           "api_version": ">= 0.3.0",
+          "digest": "sha256:0eae65f383647ae2faddb01916cccfe09fb137597579cac7f14c1692b20f7b4f",
+          "notes": "Compatibility revalidation on Gufo v0.42.0 (API 0.3.92); no behavior change. The 0.36.0 -> 0.42.0 migration repoints EncodedSizeBytes and QuantizedBlockElements to the public gufo::core, replaces private source-path includes with the public <gufo/ext/...> headers 0.42 now enforces, and qualifies the vendored quant tier's internal calls against the new gufo::core overloads (ADL). 12 files, +16/-19. Validation: build green, ctest 15/15, artifact gates 5/5 (target_adapter, engine_snapshot, prefill_split, prefill_split_tile4136, ring_snapshot) on flint-UD-Q6_K_XL.gguf, provider available on gfx1151. The oracle parity battery and DFlash2 drafter gates were not re-run; see docs/QUALITY.md in the source.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "3215d40fef5370cecba925426e29287cd8307a23",
+          "version": "0.5.1"
+        },
+        {
+          "api_version": ">= 0.3.0",
           "digest": "sha256:8508f149c1f80429cdf584c84737a38892bc6589ee1b4bd92f900ecf704ebac6",
           "notes": "Sliding-window layers become a ring in the continuation cache (payload_layout flint-kv-rows-window-v1; state_abi unchanged): a 130k frontier retains 3,995,190,656 B instead of 12,946,504,512 B, so an identical repeat restores all 128,981 tokens from RAM in 51 ms and, after a disk restart, 128,980 from disk in 1.4 s; the 8 GiB retained-snapshot cap is unchanged and no longer binds, and 60k disk restart reuse is no longer refused. Cache identity changes, so 0.4.0 disk caches are a miss by design and re-prefill. Weights load through a pinned staging buffer on four threads: under page-cache pressure a 131072 load drops from 133 s to 64 s, for 0.3-0.5 s on a healthy node (8.0-8.5 -> 8.5-9.0 s). At 262144 the per-session request state falls from 26.0 GiB to about 8.7 GiB, so four sessions load in 9.5 s using 60.0 GiB and eight fit on a 128 GB box. Matrix-core decode attention is compiled but OFF by default; the default build keeps the 0.4.0 decode kernel and flipping it is gated on documented prerequisites. drafter_parity now starts each prompt from Reset() and an odd prefill_tile is rejected at load. Greedy output is byte-identical to 0.4.0 on short prompts. Built and validated on Gufo v0.36.0 (API 0.3.42); source builds on any 0.3.x host.",
           "platforms": [
